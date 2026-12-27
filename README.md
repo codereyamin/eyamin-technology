@@ -4,7 +4,7 @@ A static company website in plain HTML, CSS and JavaScript. No build step, no se
 
 ## Before you publish
 
-1. **Replace the web address.** The pages use `https://www.example.com` as a placeholder in canonical links, social sharing tags, structured data, `sitemap.xml` and `robots.txt`. Search engines will be pointed at the wrong site until you change it. See [Set your web address](#set-your-web-address).
+1. **Connect the custom domain.** SEO metadata, `CNAME`, `sitemap.xml` and `robots.txt` are configured for `https://eyamintechnology.com/`. Follow [Use the custom domain](#use-the-custom-domain) to point DNS to GitHub Pages and enable HTTPS.
 2. **Check that +8801517822052 is active on WhatsApp.** The site links to it.
 3. **Read `privacy.html` and `terms.html`.** They describe how this site works today, but they are a starting draft, not legal advice. Have them reviewed.
 4. **Read the service descriptions** and remove anything the company does not offer.
@@ -38,7 +38,7 @@ Then visit `http://localhost:8000/eyamin-technology/`.
 | `assets/icons/` | Service icons, favicon and touch icon |
 | `assets/images/` | Illustration and social sharing image |
 | `assets/fonts/` | Schibsted Grotesk and its Open Font License |
-| `favicon.ico`, `robots.txt`, `sitemap.xml` | Browser and search engine files |
+| `favicon.ico`, `robots.txt`, `sitemap.xml`, `CNAME` | Browser, search engine and custom-domain files |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 
 The header and footer are repeated in each HTML file. If you change a phone number or menu item, use "Replace in Files" in your editor so that every page changes.
@@ -74,41 +74,23 @@ If you use a different repository name, change `/eyamin-technology/` near the to
 1. In the repository, open **Settings**, then **Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Choose branch `main` and folder `/ (root)`, then **Save**.
-4. After a few minutes the site is available at `https://YOUR-USERNAME.github.io/eyamin-technology/`.
+4. Under **Custom domain**, enter `eyamintechnology.com` and save. The repository's `CNAME` file already contains this domain.
+5. Configure the domain's DNS records as described below, then wait for GitHub to verify the domain and enable **Enforce HTTPS**.
 
 Later changes publish automatically when you push to `main`.
 
-## Set your web address
+## Use the custom domain
 
-Replace every `https://www.example.com` with your real address, with **no slash at the end**. For example `https://YOUR-USERNAME.github.io/eyamin-technology`, or your own domain.
-
-In VS Code: **Edit > Replace in Files**, find `https://www.example.com`, replace, then **Replace All**. This README also contains the placeholder; you can leave it.
-
-On Linux or Git Bash:
-
-```bash
-sed -i 's#https://www.example.com#https://YOUR-ADDRESS#g' *.html sitemap.xml robots.txt
-```
-
-Do this again if you move to a custom domain.
-
-## Use a custom domain
-
-1. Buy a domain from a registrar.
-2. In the repository, open **Settings > Pages > Custom domain**, enter `www.yourdomain.com` and save. GitHub adds a `CNAME` file to the repository; run `git pull` afterwards if you work locally.
-3. At your domain provider, add these DNS records:
+The site uses `https://eyamintechnology.com/` as its canonical address. At your domain provider, add these GitHub Pages DNS records:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| CNAME | `www` | `YOUR-USERNAME.github.io` |
 | A | `@` | `185.199.108.153` |
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
 
-4. Remove other A, AAAA or CNAME records for `@` and `www`, because they can stop the certificate from being issued.
-5. When the DNS check passes, tick **Enforce HTTPS**. DNS changes can take up to a day or more.
-6. Replace the web address as described above.
+Remove conflicting A, AAAA or CNAME records for `@`. DNS changes can take up to a day or more. In the repository's **Settings > Pages**, set the custom domain to `eyamintechnology.com`; after the DNS check passes, tick **Enforce HTTPS**. Keep the root `CNAME` file in the published files.
 
 GitHub recommends verifying the domain in your account settings to protect it. Current instructions: <https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site>
 
@@ -118,15 +100,15 @@ Already in place: a unique title and description for each page, canonical links,
 
 After publishing:
 
-1. Set your web address as described above.
-2. Add the site to [Google Search Console](https://search.google.com/search-console) and verify it.
-3. Submit `sitemap.xml` under **Sitemaps**.
+1. Publish the site and connect `eyamintechnology.com` as described above.
+2. Add `https://eyamintechnology.com/` to [Google Search Console](https://search.google.com/search-console) and verify it.
+3. Submit `https://eyamintechnology.com/sitemap.xml` under **Sitemaps**.
 4. Request indexing for the home, services and contact pages.
 5. Test the home page with the [Rich Results Test](https://search.google.com/test/rich-results).
 6. Create a Google Business Profile with exactly the same name, address and phone number.
 7. When you change a page, update its `lastmod` date in `sitemap.xml`.
 
-Search engines read `robots.txt` only at the root of a domain. On a `github.io/eyamin-technology/` address it has no effect, so submit the sitemap by hand. It works normally on a custom domain.
+Search engines can now find the sitemap at the root-domain `robots.txt`. Google Search Console submission is still recommended.
 
 ## Notes for a D-U-N-S Number application
 
@@ -139,7 +121,7 @@ Search engines read `robots.txt` only at the root of a domain. On a `github.io/e
 
 After publishing, check on a real phone and a computer:
 
-- [ ] No page still contains `example.com`
+- [ ] Canonical and sharing URLs point to `https://eyamintechnology.com/`
 - [ ] Every menu and footer link opens the right page or section
 - [ ] The mobile menu opens and closes
 - [ ] The phone link starts a call, and WhatsApp opens a chat with the right number
